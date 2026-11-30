@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio 212 Esquadrias — PayPal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--vegetal:#ECEEE8;--folha:#F7F8F4;--tinta:#2E3561;--grafite:#4C5164;--cota:#A6322B;--musgo:#3F5636;--linha:#C9CDC2}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--vegetal);color:var(--grafite);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;padding:16px}
+  .card{background:var(--folha);border:1px solid var(--linha);border-radius:10px;max-width:520px;width:100%;padding:36px 32px;text-align:center}
+  .marca{font:500 13px/1 "IBM Plex Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta);opacity:.75;margin-bottom:22px}
+  h1{font:400 30px/1.2 "DM Serif Display",serif;color:var(--tinta);margin:14px 0 10px}
+  p{margin:0 0 8px}
+  .icone{width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;background:var(--linha)}
+  .ok .icone{background:var(--musgo)} .erro .icone{background:var(--cota)}
+  .roda{width:40px;height:40px;border:3px solid var(--linha);border-top-color:var(--tinta);border-radius:50%;margin:8px auto;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  .pe{margin-top:24px;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="marca">Studio 212 Esquadrias</div>
+  <div class="roda" id="roda"></div>
+  <div class="icone" id="icone" hidden></div>
+  <h1 id="titulo"></h1>
+  <p id="texto"></p>
+  <p class="pe" id="pe"></p>
+</div>
+<script>
+(function(){
+  var FN = "https://lthnoznikcklenzjwxdh.supabase.co/functions/v1/esq-paypal";
+  var lang = (navigator.language || "en").toLowerCase();
+  var L = lang.indexOf("pt") === 0 ? "pt" : lang.indexOf("es") === 0 ? "es" : "en";
+  var T = {
+    pt:{conf:"Confirmando seu pagamento…",espera:"Não feche esta página.",okT:"Pagamento aprovado!",okX:"Seu plano já está liberado. Volte ao Revit: o Studio 212 Esquadrias confere sozinho em alguns segundos.",canT:"Pagamento cancelado",canX:"Nada foi cobrado. Volte ao Revit para escolher de novo.",errT:"Não foi possível confirmar",errX:"Se o valor foi debitado, escreva para studio212_arquitetura@outlook.com.",semT:"Pagamento não encontrado",semX:"Volte ao Revit e tente de novo.",pe:"Pode fechar esta aba depois de voltar ao Revit."},
+    es:{conf:"Confirmando tu pago…",espera:"No cierres esta página.",okT:"¡Pago aprobado!",okX:"Tu plan ya está activo. Vuelve a Revit: Studio 212 Esquadrias lo verifica solo en unos segundos.",canT:"Pago cancelado",canX:"No se cobró nada. Vuelve a Revit para elegir de nuevo.",errT:"No se pudo confirmar",errX:"Si se descontó el valor, escribe a studio212_arquitetura@outlook.com.",semT:"Pago no encontrado",semX:"Vuelve a Revit e inténtalo de nuevo.",pe:"Puedes cerrar esta pestaña después de volver a Revit."},
+    en:{conf:"Confirming your payment…",espera:"Please keep this page open.",okT:"Payment approved!",okX:"Your plan is active. Go back to Revit: Studio 212 Esquadrias checks it automatically in a few seconds.",canT:"Payment cancelled",canX:"Nothing was charged. Go back to Revit to choose again.",errT:"We couldn't confirm it",errX:"If you were charged, write to studio212_arquitetura@outlook.com.",semT:"Payment not found",semX:"Go back to Revit and try again.",pe:"You can close this tab after going back to Revit."}
+  }[L];
+  document.documentElement.lang = L;
+  var q = new URLSearchParams(location.search), acao = q.get("acao"), token = q.get("token") || "";
+  function $(i){return document.getElementById(i)}
+  function mostra(estado, titulo, texto){
+    $("roda").hidden = true; var ic = $("icone"); ic.hidden = false;
+    ic.textContent = estado === "ok" ? "✓" : estado === "erro" ? "!" : "×";
+    $("card").className = "card " + estado;
+    $("titulo").textContent = titulo; $("texto").textContent = texto; $("pe").textContent = T.pe;
+  }
+  if (acao === "cancelou") { mostra("neutro", T.canT, T.canX); return; }
+  if (acao !== "volta" || !/^[A-Z0-9]{10,30}$/.test(token)) { mostra("erro", T.semT, T.semX); return; }
+  $("titulo").textContent = T.conf; $("texto").textContent = T.espera;
+  fetch(FN + "?acao=volta&token=" + encodeURIComponent(token))
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (j && j.ok) mostra("ok", T.okT, T.okX); else mostra("erro", T.errT, T.errX); })
+    .catch(function(){ mostra("erro", T.errT, T.errX); });
+})();
+</script>
+</body>
+</html>
