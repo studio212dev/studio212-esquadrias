@@ -38,16 +38,16 @@
   var lang = (navigator.language || "en").toLowerCase();
   var L = lang.indexOf("pt") === 0 ? "pt" : lang.indexOf("es") === 0 ? "es" : "en";
   var T = {
-    pt:{conf:"Confirmando seu pagamento…",espera:"Não feche esta página.",okT:"Pagamento aprovado!",okX:"Seu plano já está liberado. Volte ao Revit: o Studio 212 Esquadrias confere sozinho em alguns segundos.",canT:"Pagamento cancelado",canX:"Nada foi cobrado. Volte ao Revit para escolher de novo.",errT:"Não foi possível confirmar",errX:"Se o valor foi debitado, escreva para studio212_arquitetura@outlook.com.",semT:"Pagamento não encontrado",semX:"Volte ao Revit e tente de novo.",pe:"Pode fechar esta aba depois de voltar ao Revit."},
-    es:{conf:"Confirmando tu pago…",espera:"No cierres esta página.",okT:"¡Pago aprobado!",okX:"Tu plan ya está activo. Vuelve a Revit: Studio 212 Esquadrias lo verifica solo en unos segundos.",canT:"Pago cancelado",canX:"No se cobró nada. Vuelve a Revit para elegir de nuevo.",errT:"No se pudo confirmar",errX:"Si se descontó el valor, escribe a studio212_arquitetura@outlook.com.",semT:"Pago no encontrado",semX:"Vuelve a Revit e inténtalo de nuevo.",pe:"Puedes cerrar esta pestaña después de volver a Revit."},
-    en:{conf:"Confirming your payment…",espera:"Please keep this page open.",okT:"Payment approved!",okX:"Your plan is active. Go back to Revit: Studio 212 Esquadrias checks it automatically in a few seconds.",canT:"Payment cancelled",canX:"Nothing was charged. Go back to Revit to choose again.",errT:"We couldn't confirm it",errX:"If you were charged, write to studio212_arquitetura@outlook.com.",semT:"Payment not found",semX:"Go back to Revit and try again.",pe:"You can close this tab after going back to Revit."}
+    pt:{conf:"Confirmando seu pagamento…",espera:"Não feche esta página.",okT:"Pagamento aprovado!",okX:"Seu plano já está liberado. Volte ao Revit: o Studio 212 Esquadrias confere sozinho em alguns segundos.",canT:"Pagamento cancelado",canX:"Nada foi cobrado. Volte ao Revit para escolher de novo.",errT:"Não foi possível confirmar",errX:"Se o valor foi debitado, escreva para studio212_arquitetura@outlook.com.",semT:"Pagamento não encontrado",semX:"Volte ao Revit e tente de novo.",penT:"Pagamento recebido",penX:"O PayPal está terminando de confirmar. O plano libera sozinho assim que ele confirmar: pode fechar esta página.",abT:"Pagamento não concluído",abX:"O pagamento ainda não foi finalizado no PayPal. Volte ao Revit e abra a página de pagamento de novo.",pe:"Pode fechar esta aba depois de voltar ao Revit."},
+    es:{conf:"Confirmando tu pago…",espera:"No cierres esta página.",okT:"¡Pago aprobado!",okX:"Tu plan ya está activo. Vuelve a Revit: Studio 212 Esquadrias lo verifica solo en unos segundos.",canT:"Pago cancelado",canX:"No se cobró nada. Vuelve a Revit para elegir de nuevo.",errT:"No se pudo confirmar",errX:"Si se descontó el valor, escribe a studio212_arquitetura@outlook.com.",semT:"Pago no encontrado",semX:"Vuelve a Revit e inténtalo de nuevo.",penT:"Pago recibido",penX:"PayPal está terminando de confirmarlo. El plan se activa solo en cuanto lo confirme: puedes cerrar esta página.",abT:"Pago no completado",abX:"El pago aún no se finalizó en PayPal. Vuelve a Revit y abre la página de pago de nuevo.",pe:"Puedes cerrar esta pestaña después de volver a Revit."},
+    en:{conf:"Confirming your payment…",espera:"Please keep this page open.",okT:"Payment approved!",okX:"Your plan is active. Go back to Revit: Studio 212 Esquadrias checks it automatically in a few seconds.",canT:"Payment cancelled",canX:"Nothing was charged. Go back to Revit to choose again.",errT:"We couldn't confirm it",errX:"If you were charged, write to studio212_arquitetura@outlook.com.",semT:"Payment not found",semX:"Go back to Revit and try again.",penT:"Payment received",penX:"PayPal is finishing the confirmation. Your plan activates automatically as soon as it is confirmed: you can close this page.",abT:"Payment not completed",abX:"The payment was not finished on PayPal. Go back to Revit and open the payment page again.",pe:"You can close this tab after going back to Revit."}
   }[L];
   document.documentElement.lang = L;
   var q = new URLSearchParams(location.search), acao = q.get("acao"), token = q.get("token") || "";
   function $(i){return document.getElementById(i)}
   function mostra(estado, titulo, texto){
     $("roda").hidden = true; var ic = $("icone"); ic.hidden = false;
-    ic.textContent = estado === "ok" ? "✓" : estado === "erro" ? "!" : "×";
+    ic.textContent = estado === "ok" ? "✓" : estado === "erro" ? "!" : (titulo === T.penT ? "…" : "×");
     $("card").className = "card " + estado;
     $("titulo").textContent = titulo; $("texto").textContent = texto; $("pe").textContent = T.pe;
   }
@@ -56,7 +56,7 @@
   $("titulo").textContent = T.conf; $("texto").textContent = T.espera;
   fetch(FN + "?acao=volta&token=" + encodeURIComponent(token))
     .then(function(r){ return r.json(); })
-    .then(function(j){ if (j && j.ok) mostra("ok", T.okT, T.okX); else mostra("erro", T.errT, T.errX); })
+    .then(function(j){ if (j && j.ok) mostra("ok", T.okT, T.okX); else if (j && j.estado === "pendente") mostra("neutro", T.penT, T.penX); else if (j && j.estado === "aberto") mostra("neutro", T.abT, T.abX); else mostra("erro", T.errT, T.errX); })
     .catch(function(){ mostra("erro", T.errT, T.errX); });
 })();
 </script>
