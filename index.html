@@ -151,20 +151,39 @@ section{padding:80px 0}
   .folha-cel .link-visivel{font:500 13px "IBM Plex Mono",monospace;background:#fff;border:1px dashed var(--linha);border-radius:6px;padding:10px;word-break:break-all;color:var(--tinta);margin-top:14px;user-select:all;-webkit-user-select:all}
   .folha-cel .fechar{display:block;margin:16px auto 0;background:none;border:0;color:var(--grafite);font-size:15px;text-decoration:underline;cursor:pointer}
   .folha-cel .mesmo{display:block;text-align:center;font-size:13px;margin-top:8px;color:var(--grafite)}
+  /* bandeiras (país = idioma + moeda) */
+  .topo-dir{display:flex;align-items:center;gap:6px}
+  .bandeiras{display:flex;gap:4px;margin-left:18px}
+  .bandeiras button{background:none;border:1.5px solid transparent;border-radius:5px;padding:3px;cursor:pointer;line-height:0;opacity:.6}
+  .bandeiras button:hover{opacity:1}
+  .bandeiras button[aria-pressed="true"]{border-color:var(--tinta);opacity:1;background:var(--folha)}
+  .bandeiras svg{width:28px;height:19px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .marca{white-space:nowrap}
+  @media (max-width:900px){ .bandeiras{margin-left:0;gap:2px} .bandeiras button{padding:2px} .bandeiras svg{width:22px;height:15px} }
+  @media (max-width:380px){ .marca span{display:none} }
 </style>
 </head>
 <body>
-<div class="aviso-cel so-celular" role="note"><div class="w">📱 <b>Você está no celular.</b> O plugin instala no <b>computador com Revit 2024 a 2027</b> (Windows). Toque em um botão de download para mandar o link pra você.</div></div>
+<div class="aviso-cel so-celular" role="note"><div class="w" data-t="avisoCel">📱 <b>Você está no celular.</b> O plugin instala no <b>computador com Revit 2024 a 2027</b> (Windows). Toque em um botão de download para mandar o link pra você.</div></div>
 
 <header>
   <div class="w">
     <a class="marca" href="#">Studio 212<span>Esquadrias</span></a>
+    <div class="topo-dir">
     <nav aria-label="Seções">
-      <a href="#o-que-faz">O que faz</a>
-      <a href="#comecar">Como começar</a>
-      <a href="#planos">Planos</a>
-      <a href="#duvidas">Dúvidas</a>
+      <a href="#o-que-faz" data-t="nav1">O que faz</a>
+      <a href="#comecar" data-t="nav2">Como começar</a>
+      <a href="#planos" data-t="nav3">Planos</a>
+      <a href="#duvidas" data-t="nav4">Dúvidas</a>
     </nav>
+    <div class="bandeiras" role="group" aria-label="País e idioma">
+      <button type="button" data-pais="BR" title="Brasil — Português" aria-label="Brasil, português"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5 27 10 15 17.5 3 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/></svg></button>
+      <button type="button" data-pais="PT" title="Portugal — Português" aria-label="Portugal, português"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="4" fill="#ffe900"/></svg></button>
+      <button type="button" data-pais="ES" title="España — Español" aria-label="España, español"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></button>
+      <button type="button" data-pais="MX" title="México — Español" aria-label="México, español"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#006847"/><rect x="20" width="10" height="20" fill="#ce1126"/><circle cx="15" cy="10" r="2.6" fill="#8c5a2b"/></svg></button>
+      <button type="button" data-pais="US" title="United States — English" aria-label="United States, English"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.3" width="30" height="1.54"/><rect y="15.4" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.8" fill="#3c3b6e"/></svg></button>
+    </div>
+    </div>
   </div>
 </header>
 
@@ -172,14 +191,14 @@ section{padding:80px 0}
   <div class="hero">
     <div class="w">
       <div>
-        <h1>O detalhamento de portas e janelas que você fazia em uma tarde, pronto em minutos.</h1>
-        <p class="lead">Plugin para Revit que lê as esquadrias do seu modelo e monta as vistas, as cotas, os quadros e as pranchas, com as fontes e os estilos do seu próprio projeto.</p>
+        <h1 data-t="h1">O detalhamento de portas e janelas que você fazia em uma tarde, pronto em minutos.</h1>
+        <p class="lead" data-t="lead">Plugin para Revit que lê as esquadrias do seu modelo e monta as vistas, as cotas, os quadros e as pranchas, com as fontes e os estilos do seu próprio projeto.</p>
         <a class="btn dl" href="https://github.com/studio212dev/studio212-esquadrias/releases/latest/download/Instalador_Studio212_Esquadrias.exe" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-          Baixar grátis para Windows
+          <span data-t="dl1">Baixar grátis para Windows</span>
         </a>
-        <p class="sub-btn">Revit 2024, 2025, 2026 e 2027 · 14 MB · teste completo por 24 horas</p>
-        <p class="sub-btn so-celular">No celular? Toque no botão e mande o link pro seu WhatsApp ou e-mail para abrir no computador.</p>
+        <p class="sub-btn" data-t="sub1">Revit 2024, 2025, 2026 e 2027 · 14 MB · teste completo por 24 horas</p>
+        <p class="sub-btn so-celular" data-t="subCel">No celular? Toque no botão e mande o link pro seu WhatsApp ou e-mail para abrir no computador.</p>
       </div>
 
       <figure class="prancha" aria-label="Exemplo de detalhe de janela gerado pelo plugin: elevação com cotas de largura, altura e peitoril">
@@ -210,39 +229,39 @@ section{padding:80px 0}
             <text class="ct-t" x="290" y="30" text-anchor="middle">1,50</text>
             <text class="ct-t" x="466" y="174" text-anchor="middle" transform="rotate(-90 466 174)">1,20</text>
             <text class="ct-t" x="486" y="309" text-anchor="middle" transform="rotate(-90 486 309)">1,10</text>
-            <text class="ct-t" x="290" y="366" text-anchor="middle" style="fill:var(--tinta)">J - 01 · JANELA DE CORRER 2 FOLHAS · ALUMÍNIO</text>
+            <text class="ct-t" x="290" y="366" text-anchor="middle" style="fill:var(--tinta)" data-t="svgTxt">J - 01 · JANELA DE CORRER 2 FOLHAS · ALUMÍNIO</text>
           </g>
         </svg>
-        <figcaption><span>ELEVAÇÃO · J - 01</span><span>ESC. 1:25</span></figcaption>
+        <figcaption><span data-t="fig1">ELEVAÇÃO · J - 01</span><span data-t="fig2">ESC. 1:25</span></figcaption>
       </figure>
     </div>
   </div>
 
   <section id="video">
     <div class="w">
-      <h2>Veja funcionando</h2>
-      <p class="intro">O plugin no Revit, do come&ccedil;o ao fim: das esquadrias do modelo at&eacute; a prancha pronta.</p>
+      <h2 data-t="vidH">Veja funcionando</h2>
+      <p class="intro" data-t="vidP">O plugin no Revit, do come&ccedil;o ao fim: das esquadrias do modelo at&eacute; a prancha pronta.</p>
       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/_QwHyEdBkqk?rel=0" title="Studio 212 Esquadrias: como funciona" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <p class="sub-btn"><a href="https://youtu.be/_QwHyEdBkqk" target="_blank" rel="noopener" data-rastro="video no YouTube">Abrir no YouTube</a></p>
+      <p class="sub-btn"><a href="https://youtu.be/_QwHyEdBkqk" target="_blank" rel="noopener" data-rastro="video no YouTube" data-t="vidYT">Abrir no YouTube</a></p>
     </div>
   </section>
 
   <section class="clara" id="o-que-faz">
     <div class="w">
-      <h2>Do modelo para a prancha, sem redesenhar nada</h2>
-      <p class="intro">O plugin trabalha com as portas e janelas que já estão no seu projeto. Nada é inventado: medidas, materiais e funcionamento vêm das famílias que você usou.</p>
+      <h2 data-t="fazH">Do modelo para a prancha, sem redesenhar nada</h2>
+      <p class="intro" data-t="fazP">O plugin trabalha com as portas e janelas que já estão no seu projeto. Nada é inventado: medidas, materiais e funcionamento vêm das famílias que você usou.</p>
       <div class="faz">
         <div>
-          <h3>Detalhes de cada esquadria</h3>
-          <p>Planta, elevação e 3D anotado de cada porta e janela, com cotas de vão, peitoril e componentes, na escala que cabe na prancha.</p>
+          <h3 data-t="f1h">Detalhes de cada esquadria</h3>
+          <p data-t="f1p">Planta, elevação e 3D anotado de cada porta e janela, com cotas de vão, peitoril e componentes, na escala que cabe na prancha.</p>
         </div>
         <div>
-          <h3>Quadros e tabelas</h3>
-          <p>Quadro de esquadrias por pavimento e o quadro total, com marca, medidas, quantidade, funcionamento e material. Também sai em PNG para memorial e orçamento.</p>
+          <h3 data-t="f2h">Quadros e tabelas</h3>
+          <p data-t="f2p">Quadro de esquadrias por pavimento e o quadro total, com marca, medidas, quantidade, funcionamento e material. Também sai em PNG para memorial e orçamento.</p>
         </div>
         <div>
-          <h3>Pranchas diagramadas</h3>
-          <p>As vistas organizadas em folhas A1 a A4 com o seu carimbo. Tudo pode ser desfeito com Ctrl+Z, e as famílias do projeto não são alteradas.</p>
+          <h3 data-t="f3h">Pranchas diagramadas</h3>
+          <p data-t="f3p">As vistas organizadas em folhas A1 a A4 com o seu carimbo. Tudo pode ser desfeito com Ctrl+Z, e as famílias do projeto não são alteradas.</p>
         </div>
       </div>
     </div>
@@ -250,89 +269,89 @@ section{padding:80px 0}
 
   <section id="comecar">
     <div class="w">
-      <h2>Como começar</h2>
-      <p class="intro">Leva uns cinco minutos, do download até o primeiro detalhe.</p>
+      <h2 data-t="comH">Como começar</h2>
+      <p class="intro" data-t="comP">Leva uns cinco minutos, do download até o primeiro detalhe.</p>
       <ol class="passos">
         <li>
-          <h3>Baixe e instale</h3>
-          <p>Feche o Revit e abra o instalador. Se o navegador disser que o arquivo "normalmente não é baixado", clique em ⋯ e depois em "Manter". Se o Windows mostrar "O Windows protegeu o computador", clique em "Mais informações" e "Executar assim mesmo".</p>
+          <h3 data-t="p1h">Baixe e instale</h3>
+          <p data-t="p1p">Feche o Revit e abra o instalador. Se o navegador disser que o arquivo "normalmente não é baixado", clique em ⋯ e depois em "Manter". Se o Windows mostrar "O Windows protegeu o computador", clique em "Mais informações" e "Executar assim mesmo".</p>
         </li>
         <li>
-          <h3>Crie sua conta</h3>
-          <p>No Revit, abra a aba Studio 212 Esquadrias e clique em Portas. Informe nome, e-mail e senha e confirme com o código enviado por e-mail.</p>
+          <h3 data-t="p2h">Crie sua conta</h3>
+          <p data-t="p2p">No Revit, abra a aba Studio 212 Esquadrias e clique em Portas. Informe nome, e-mail e senha e confirme com o código enviado por e-mail.</p>
         </li>
         <li>
-          <h3>Use por 24 horas grátis</h3>
-          <p>Clique em "Testar grátis por 24 horas" e detalhe um projeto seu de verdade. Sem cartão de crédito.</p>
+          <h3 data-t="p3h">Use por 24 horas grátis</h3>
+          <p data-t="p3p">Clique em "Testar grátis por 24 horas" e detalhe um projeto seu de verdade. Sem cartão de crédito.</p>
         </li>
       </ol>
       <div class="teste">
-        <div><strong>Teste completo, sem pagar nada</strong>Todas as ferramentas liberadas por 24 horas, uma vez por conta.</div>
-        <a class="btn dl" href="https://github.com/studio212dev/studio212-esquadrias/releases/latest/download/Instalador_Studio212_Esquadrias.exe" download>Baixar o instalador</a>
+        <div data-t="teste"><strong>Teste completo, sem pagar nada</strong>Todas as ferramentas liberadas por 24 horas, uma vez por conta.</div>
+        <a class="btn dl" href="https://github.com/studio212dev/studio212-esquadrias/releases/latest/download/Instalador_Studio212_Esquadrias.exe" download><span data-t="dl2">Baixar o instalador</span></a>
       </div>
     </div>
   </section>
 
   <section class="clara" id="planos">
     <div class="w">
-      <h2>Planos</h2>
-      <p class="intro">Gostou do teste? Escolha o plano dentro do próprio plugin e pague com Pix ou cartão. A liberação é automática, em segundos.</p>
+      <h2 data-t="plH">Planos</h2>
+      <p class="intro" data-t="plP">Gostou do teste? Escolha o plano dentro do próprio plugin e pague com Pix ou cartão. A liberação é automática, em segundos.</p>
       <div class="planos">
         <div class="plano">
-          <h3>Mensal</h3>
-          <p class="preco">R$ 14,99</p>
-          <p class="det">30 dias de uso</p>
+          <h3 data-t="m1">Mensal</h3>
+          <p class="preco" id="pr1">R$ 14,99</p>
+          <p class="det" id="de1">30 dias de uso</p>
         </div>
         <div class="plano">
-          <h3>Semestral</h3>
-          <p class="preco">R$ 74,90</p>
-          <p class="det">180 dias · sai por R$ 12,48 por mês</p>
+          <h3 data-t="m2">Semestral</h3>
+          <p class="preco" id="pr2">R$ 74,90</p>
+          <p class="det" id="de2">180 dias · sai por R$ 12,48 por mês</p>
         </div>
         <div class="plano anual">
-          <h3>Anual <span class="selo">28% de desconto</span></h3>
-          <p class="preco">R$ 129,90</p>
-          <p class="det">365 dias · sai por R$ 10,83 por mês</p>
+          <h3><span data-t="m3">Anual</span> <span class="selo" id="selo">28% de desconto</span></h3>
+          <p class="preco" id="pr3">R$ 129,90</p>
+          <p class="det" id="de3">365 dias · sai por R$ 10,83 por mês</p>
         </div>
       </div>
-      <p class="nota">Cada conta funciona em até 2 computadores. Sem renovação automática: quando o plano termina, você decide se quer continuar.</p>
+      <p class="nota" data-t="nota">Cada conta funciona em até 2 computadores. Sem renovação automática: quando o plano termina, você decide se quer continuar.</p>
     </div>
   </section>
 
   <section id="duvidas">
     <div class="w duas">
       <div>
-        <h2>Requisitos</h2>
+        <h2 data-t="reqH">Requisitos</h2>
         <ul class="req">
-          <li><b>Revit</b> 2024, 2025, 2026 ou 2027</li>
-          <li><b>Windows</b> 10 ou 11</li>
-          <li><b>Internet</b> para entrar na conta. Depois funciona até 7 dias offline.</li>
+          <li data-t="req1"><b>Revit</b> 2024, 2025, 2026 ou 2027</li>
+          <li data-t="req2"><b>Windows</b> 10 ou 11</li>
+          <li data-t="req3"><b>Internet</b> para entrar na conta. Depois funciona até 7 dias offline.</li>
         </ul>
       </div>
       <div>
-        <h2>Dúvidas</h2>
+        <h2 data-t="duvH">Dúvidas</h2>
         <details>
-          <summary>O plugin mexe no meu projeto?</summary>
-          <p>Ele cria vistas, tabelas e folhas, mas não altera as portas, as janelas nem as famílias do projeto. Tudo o que ele faz pode ser desfeito com Ctrl+Z, e o botão "Apagar para refazer" remove o detalhamento inteiro.</p>
+          <summary data-t="q1">O plugin mexe no meu projeto?</summary>
+          <p data-t="r1">Ele cria vistas, tabelas e folhas, mas não altera as portas, as janelas nem as famílias do projeto. Tudo o que ele faz pode ser desfeito com Ctrl+Z, e o botão "Apagar para refazer" remove o detalhamento inteiro.</p>
         </details>
         <details>
-          <summary>Por que aparece um aviso ao baixar ou instalar?</summary>
-          <p>O Windows e o navegador avisam sobre programas novos, que ainda têm poucos downloads e não têm assinatura digital. No navegador, clique em ⋯ e em "Manter". Ao abrir o instalador, clique em "Mais informações" e em "Executar assim mesmo". O instalador só coloca o plugin na pasta de complementos do Revit e pode ser removido em Configurações → Aplicativos.</p>
+          <summary data-t="q2">Por que aparece um aviso ao baixar ou instalar?</summary>
+          <p data-t="r2">O Windows e o navegador avisam sobre programas novos, que ainda têm poucos downloads e não têm assinatura digital. No navegador, clique em ⋯ e em "Manter". Ao abrir o instalador, clique em "Mais informações" e em "Executar assim mesmo". O instalador só coloca o plugin na pasta de complementos do Revit e pode ser removido em Configurações → Aplicativos.</p>
         </details>
         <details>
-          <summary>Funciona com as famílias do meu escritório?</summary>
-          <p>Sim. O plugin lê os parâmetros das famílias que já estão no modelo e usa as fontes e os estilos de texto do seu arquivo, para o detalhamento ficar com a cara do seu projeto.</p>
+          <summary data-t="q3">Funciona com as famílias do meu escritório?</summary>
+          <p data-t="r3">Sim. O plugin lê os parâmetros das famílias que já estão no modelo e usa as fontes e os estilos de texto do seu arquivo, para o detalhamento ficar com a cara do seu projeto.</p>
         </details>
         <details>
-          <summary>O que acontece quando o plano termina?</summary>
-          <p>As ferramentas deixam de abrir até você renovar. O detalhamento que já foi feito continua no arquivo, porque são vistas e folhas normais do Revit.</p>
+          <summary data-t="q4">O que acontece quando o plano termina?</summary>
+          <p data-t="r4">As ferramentas deixam de abrir até você renovar. O detalhamento que já foi feito continua no arquivo, porque são vistas e folhas normais do Revit.</p>
         </details>
         <details>
-          <summary>Meus projetos são enviados para algum lugar?</summary>
-          <p>Não. O plugin trabalha só dentro do seu Revit. Guardamos apenas nome, e-mail e dados do plano. O pagamento é feito no Mercado Pago, e não temos acesso a dados de cartão.</p>
+          <summary data-t="q5">Meus projetos são enviados para algum lugar?</summary>
+          <p data-t="r5">Não. O plugin trabalha só dentro do seu Revit. Guardamos apenas nome, e-mail e dados do plano. O pagamento é feito no Mercado Pago, e não temos acesso a dados de cartão.</p>
         </details>
         <details>
-          <summary>Posso pedir reembolso?</summary>
-          <p>Sim, dentro de 7 dias após a primeira compra. Fale com a gente pelo e-mail ou pelo Instagram.</p>
+          <summary data-t="q6">Posso pedir reembolso?</summary>
+          <p data-t="r6">Sim, dentro de 7 dias após a primeira compra. Fale com a gente pelo e-mail ou pelo Instagram.</p>
         </details>
       </div>
     </div>
@@ -340,10 +359,10 @@ section{padding:80px 0}
 
   <section class="clara final">
     <div class="w">
-      <h2>Teste no seu próximo projeto</h2>
+      <h2 data-t="finH">Teste no seu próximo projeto</h2>
       <a class="btn dl" href="https://github.com/studio212dev/studio212-esquadrias/releases/latest/download/Instalador_Studio212_Esquadrias.exe" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
-        Baixar grátis para Windows
+        <span data-t="dl1">Baixar grátis para Windows</span>
       </a>
     </div>
   </section>
@@ -351,55 +370,303 @@ section{padding:80px 0}
 
 <footer>
   <div class="w">
-    <span>Studio 212 Arquitetura · Garopaba, SC · também do Studio 212: <a href="https://studio212dev.github.io/studio212-complementares/">Complementares</a> (hidráulico, sanitário e elétrico)</span>
+    <span data-t="foot">Studio 212 Arquitetura · Garopaba, SC · também do Studio 212: <a href="https://studio212dev.github.io/studio212-complementares/">Complementares</a> (hidráulico, sanitário e elétrico)</span>
     <span><a href="mailto:studio212_arquitetura@outlook.com">studio212_arquitetura@outlook.com</a> · <a href="https://www.instagram.com/arq.studio_212/">@arq.studio_212</a></span>
   </div>
 </footer>
 
 <div class="folha-cel" id="folhaCel" role="dialog" aria-modal="true" aria-labelledby="folhaTit">
   <div class="caixa">
-    <h3 id="folhaTit">Abra no computador com Revit</h3>
-    <p>O Studio 212 Esquadrias instala no <b>Windows com Revit 2024 a 2027</b>, não no celular. Mande o link pra você e abra no computador:</p>
-    <a class="op op-zap" id="opZap" href="#" target="_blank" rel="noopener">Enviar pro meu WhatsApp</a>
-    <a class="op op-mail" id="opMail" href="#">Enviar pro meu e-mail</a>
-    <button class="op op-copiar" id="opCopiar" type="button">Copiar link</button>
+    <h3 id="folhaTit" data-t="cel1">Abra no computador com Revit</h3>
+    <p data-t="cel2">O Studio 212 Esquadrias instala no <b>Windows com Revit 2024 a 2027</b>, não no celular. Mande o link pra você e abra no computador:</p>
+    <a class="op op-zap" id="opZap" href="#" target="_blank" rel="noopener" data-t="cel3">Enviar pro meu WhatsApp</a>
+    <a class="op op-mail" id="opMail" href="#" data-t="cel4">Enviar pro meu e-mail</a>
+    <button class="op op-copiar" id="opCopiar" type="button" data-t="cel5">Copiar link</button>
     <div class="link-visivel" id="linkVisivel"></div>
-    <button class="fechar" id="opFechar" type="button">Fechar</button>
-    <a class="mesmo" id="opMesmo" href="#" download>Baixar o instalador mesmo assim</a>
+    <button class="fechar" id="opFechar" type="button" data-t="cel6">Fechar</button>
+    <a class="mesmo" id="opMesmo" href="#" download data-t="cel7">Baixar o instalador mesmo assim</a>
   </div>
 </div>
 
 <script>
+/* Studio 212 Esquadrias — site em PT-BR, PT-PT, ES (Espanha/México) e EN.
+   País = idioma + moeda, como no plugin. Ordem: ?pais= → escolha salva → idioma do navegador. */
 (function(){
+  var EXE = "https://github.com/studio212dev/studio212-esquadrias/releases/latest/download/Instalador_Studio212_Esquadrias.exe";
+  var SITE = "https://studio212dev.github.io/studio212-esquadrias/";
+  var PAISES = {BR:{lg:"pt-BR",m:"BRL"}, PT:{lg:"pt-PT",m:"EUR"}, ES:{lg:"es-ES",m:"EUR"}, MX:{lg:"es-MX",m:"USD"}, US:{lg:"en",m:"USD"}};
+  var PRECO = {
+    BRL:["R$ 14,99","R$ 74,90","R$ 129,90","R$ 12,48","R$ 10,83",28],
+    EUR:["11,90 €","54,00 €","89,00 €","9,00 €","7,42 €",38],
+    USD:["US$ 12.90","US$ 59.00","US$ 99.00","US$ 9.83","US$ 8.25",36]
+  };
+  var EN = {
+    titulo:"Studio 212 Esquadrias — door and window detailing plugin for Revit",
+    desc:"Revit plugin that details and lays out your doors and windows on its own: views, dimensions, schedules and sheets in your project's style. Free 24-hour trial.",
+    avisoCel:"📱 <b>You're on your phone.</b> The plugin installs on a <b>computer with Revit 2024 to 2027</b> (Windows). Tap a download button to send yourself the link.",
+    nav1:"What it does", nav2:"Getting started", nav3:"Plans", nav4:"FAQ",
+    h1:"The door and window detailing that took you an afternoon, done in minutes.",
+    lead:"A Revit plugin that reads the doors and windows in your model and builds the views, dimensions, schedules and sheets, using your own project's fonts and styles.",
+    dl1:"Download free for Windows", dl2:"Download the installer",
+    sub1:"Revit 2024, 2025, 2026 and 2027 · 14 MB · full trial for 24 hours",
+    subCel:"On your phone? Tap the button and send the link to your WhatsApp or e-mail to open it on your computer.",
+    svgTxt:"W - 01 · 2-PANEL SLIDING WINDOW · ALUMINUM", fig1:"ELEVATION · W - 01", fig2:"SCALE 1:25",
+    vidH:"See it in action",
+    vidP:"The plugin in Revit, from start to finish: from the doors and windows in the model to the finished sheet. (Video in Portuguese — the plugin itself runs fully in English.)",
+    vidYT:"Open on YouTube",
+    fazH:"From model to sheet, without redrawing anything",
+    fazP:"The plugin works with the doors and windows already in your project. Nothing is made up: sizes, materials and operation come from the families you used.",
+    f1h:"Details for every door and window",
+    f1p:"Plan, elevation and annotated 3D of each door and window, with opening, sill and component dimensions, at a scale that fits the sheet.",
+    f2h:"Schedules",
+    f2p:"Door and window schedule per level and in total, with mark, size, quantity, operation and material. Also exported as PNG for specs and quotes.",
+    f3h:"Laid-out sheets",
+    f3p:"Views arranged on A1 to A4 sheets with your title block. Everything can be undone with Ctrl+Z, and your project's families are never changed.",
+    comH:"Getting started", comP:"About five minutes from download to your first detail.",
+    p1h:"Download and install",
+    p1p:"Close Revit and run the installer. If your browser says the file \"isn't commonly downloaded\", click ⋯ and then \"Keep\". If Windows shows \"Windows protected your PC\", click \"More info\" and \"Run anyway\".",
+    p2h:"Choose your country and create your account",
+    p2p:"In Revit, open the Studio 212 Esquadrias tab and click Doors. Pick your country (it sets the language, the code references and the currency), then enter your name, e-mail and password and confirm with the code sent by e-mail.",
+    p3h:"Use it free for 24 hours",
+    p3p:"Click \"Try free for 24 hours\" and detail a real project of yours. No credit card.",
+    teste:"<strong>Full trial, no payment</strong>Every tool unlocked for 24 hours, once per account.",
+    plH:"Plans",
+    plP:"Liked the trial? Pick a plan inside the plugin and pay by credit or debit card on a secure Stripe page (Apple Pay and Google Pay too). Your plan activates automatically, in seconds.",
+    m1:"Monthly", m2:"6 months", m3:"Yearly",
+    de1:"30 days of use", de2:"180 days · {m} per month", de3:"365 days · {m} per month", selo:"{p}% off",
+    nota:"Each account works on up to 2 computers. No automatic renewal: when your plan ends, you decide whether to continue. Renewing early adds the new days to the end of your current plan.",
+    reqH:"Requirements",
+    req1:"<b>Revit</b> 2024, 2025, 2026 or 2027", req2:"<b>Windows</b> 10 or 11",
+    req3:"<b>Internet</b> to sign in. After that it works up to 7 days offline.",
+    duvH:"FAQ",
+    q1:"Does the plugin change my project?",
+    r1:"It creates views, schedules and sheets, but it doesn't change your doors, windows or families. Everything it does can be undone with Ctrl+Z, and the \"Delete to redo\" button removes the whole detailing.",
+    q2:"Why do I see a warning when downloading or installing?",
+    r2:"Windows and your browser warn about new programs that still have few downloads and no digital signature. In the browser, click ⋯ and \"Keep\". When you open the installer, click \"More info\" and \"Run anyway\". The installer only places the plugin in Revit's add-ins folder and can be removed in Settings → Apps.",
+    q3:"Does it work with my office's families?",
+    r3:"Yes. The plugin reads the parameters of the families already in the model and uses your file's fonts and text styles, so the detailing looks like your project.",
+    q4:"What happens when my plan ends?",
+    r4:"The tools stop opening until you renew. The detailing already done stays in the file, because it's made of normal Revit views and sheets.",
+    q5:"Are my projects sent anywhere?",
+    r5:"No. The plugin works only inside your Revit. We only store your name, e-mail and plan details. Payment is handled by Stripe, and we never see your card details.",
+    q6:"Can I get a refund?",
+    r6:"Yes, within 7 days of your first purchase. Contact us by e-mail or on Instagram.",
+    finH:"Try it on your next project",
+    foot:"Studio 212 Arquitetura · Garopaba, Brazil · also by Studio 212: <a href=\"https://studio212dev.github.io/studio212-complementares/\">Complementares</a> (plumbing, drainage and electrical, in Portuguese)",
+    cel1:"Open it on the computer with Revit",
+    cel2:"Studio 212 Esquadrias installs on <b>Windows with Revit 2024 to 2027</b>, not on your phone. Send yourself the link and open it on your computer:",
+    cel3:"Send to my WhatsApp", cel4:"Send to my e-mail", cel5:"Copy link", cel6:"Close", cel7:"Download the installer anyway",
+    celBtn:" Send the link to my computer", celOk:"Link copied ✓",
+    celTxt:"Studio 212 Esquadrias - Revit plugin (free 24-hour trial). Open on the computer with Revit 2024 to 2027: ",
+    celAss:"Studio 212 Esquadrias plugin (open on your computer)"
+  };
+  var ES = {
+    titulo:"Studio 212 Esquadrias — plugin de detalle de puertas y ventanas para Revit",
+    desc:"Plugin para Revit que detalla y maqueta tus puertas y ventanas solo: vistas, cotas, tablas y planos con el estilo de tu proyecto. Prueba gratis de 24 horas.",
+    avisoCel:"📱 <b>Estás en el móvil.</b> El plugin se instala en un <b>ordenador con Revit 2024 a 2027</b> (Windows). Toca un botón de descarga para enviarte el enlace.",
+    nav1:"Qué hace", nav2:"Cómo empezar", nav3:"Planes", nav4:"Dudas",
+    h1:"El detalle de puertas y ventanas que te llevaba una tarde, listo en minutos.",
+    lead:"Plugin para Revit que lee la carpintería de tu modelo y monta las vistas, las cotas, los cuadros y los planos, con las fuentes y los estilos de tu propio proyecto.",
+    dl1:"Descargar gratis para Windows", dl2:"Descargar el instalador",
+    sub1:"Revit 2024, 2025, 2026 y 2027 · 14 MB · prueba completa de 24 horas",
+    subCel:"¿En el móvil? Toca el botón y envía el enlace a tu WhatsApp o correo para abrirlo en el ordenador.",
+    svgTxt:"V - 01 · VENTANA CORREDERA 2 HOJAS · ALUMINIO", fig1:"ALZADO · V - 01", fig2:"ESC. 1:25",
+    vidH:"Míralo funcionando",
+    vidP:"El plugin en Revit, de principio a fin: de la carpintería del modelo al plano terminado. (Vídeo en portugués — el plugin funciona 100 % en español.)",
+    vidYT:"Abrir en YouTube",
+    fazH:"Del modelo al plano, sin redibujar nada",
+    fazP:"El plugin trabaja con las puertas y ventanas que ya están en tu proyecto. Nada se inventa: medidas, materiales y funcionamiento salen de las familias que usaste.",
+    f1h:"Detalle de cada puerta y ventana",
+    f1p:"Planta, alzado y 3D anotado de cada puerta y ventana, con cotas de hueco, alféizar y componentes, a la escala que cabe en el plano.",
+    f2h:"Cuadros y tablas",
+    f2p:"Cuadro de carpintería por planta y cuadro total, con marca, medidas, cantidad, funcionamiento y material. También en PNG para memoria y presupuesto.",
+    f3h:"Planos maquetados",
+    f3p:"Las vistas organizadas en hojas A1 a A4 con tu cajetín. Todo se puede deshacer con Ctrl+Z, y las familias del proyecto no se modifican.",
+    comH:"Cómo empezar", comP:"Unos cinco minutos, de la descarga al primer detalle.",
+    p1h:"Descarga e instala",
+    p1p:"Cierra Revit y abre el instalador. Si el navegador dice que el archivo \"no se descarga habitualmente\", haz clic en ⋯ y luego en \"Conservar\". Si Windows muestra \"Windows protegió su PC\", haz clic en \"Más información\" y \"Ejecutar de todas formas\".",
+    p2h:"Elige tu país y crea tu cuenta",
+    p2p:"En Revit, abre la pestaña Studio 212 Esquadrias y haz clic en Puertas. Elige tu país (define el idioma, las normas de referencia y la moneda), escribe nombre, correo y contraseña y confirma con el código que llega por correo.",
+    p3h:"Úsalo 24 horas gratis",
+    p3p:"Haz clic en \"Probar gratis 24 horas\" y detalla un proyecto real tuyo. Sin tarjeta de crédito.",
+    teste:"<strong>Prueba completa, sin pagar nada</strong>Todas las herramientas desbloqueadas durante 24 horas, una vez por cuenta.",
+    plH:"Planes",
+    plP:"¿Te gustó la prueba? Elige el plan dentro del propio plugin y paga con tarjeta de crédito o débito en una página segura de Stripe (también Apple Pay y Google Pay). El plan se activa solo, en segundos.",
+    m1:"Mensual", m2:"Semestral", m3:"Anual",
+    de1:"30 días de uso", de2:"180 días · sale a {m} al mes", de3:"365 días · sale a {m} al mes", selo:"{p}% de descuento",
+    nota:"Cada cuenta funciona en hasta 2 ordenadores. Sin renovación automática: cuando el plan termina, tú decides si sigues. Si renuevas antes, los días nuevos se suman al final de tu plan.",
+    reqH:"Requisitos",
+    req1:"<b>Revit</b> 2024, 2025, 2026 o 2027", req2:"<b>Windows</b> 10 u 11",
+    req3:"<b>Internet</b> para iniciar sesión. Después funciona hasta 7 días sin conexión.",
+    duvH:"Dudas",
+    q1:"¿El plugin modifica mi proyecto?",
+    r1:"Crea vistas, tablas y hojas, pero no modifica las puertas, las ventanas ni las familias del proyecto. Todo lo que hace se puede deshacer con Ctrl+Z, y el botón \"Borrar para rehacer\" quita todo el detalle.",
+    q2:"¿Por qué aparece un aviso al descargar o instalar?",
+    r2:"Windows y el navegador avisan sobre programas nuevos, que todavía tienen pocas descargas y no tienen firma digital. En el navegador, haz clic en ⋯ y en \"Conservar\". Al abrir el instalador, haz clic en \"Más información\" y en \"Ejecutar de todas formas\". El instalador solo coloca el plugin en la carpeta de complementos de Revit y se puede quitar en Configuración → Aplicaciones.",
+    q3:"¿Funciona con las familias de mi estudio?",
+    r3:"Sí. El plugin lee los parámetros de las familias que ya están en el modelo y usa las fuentes y los estilos de texto de tu archivo, para que el detalle tenga la cara de tu proyecto.",
+    q4:"¿Qué pasa cuando termina el plan?",
+    r4:"Las herramientas dejan de abrirse hasta que renueves. El detalle ya hecho sigue en el archivo, porque son vistas y hojas normales de Revit.",
+    q5:"¿Mis proyectos se envían a algún sitio?",
+    r5:"No. El plugin trabaja solo dentro de tu Revit. Guardamos solo nombre, correo y datos del plan. El pago se hace en Stripe, y no tenemos acceso a los datos de la tarjeta.",
+    q6:"¿Puedo pedir un reembolso?",
+    r6:"Sí, dentro de los 7 días posteriores a la primera compra. Escríbenos por correo o por Instagram.",
+    finH:"Pruébalo en tu próximo proyecto",
+    foot:"Studio 212 Arquitetura · Garopaba, Brasil · también de Studio 212: <a href=\"https://studio212dev.github.io/studio212-complementares/\">Complementares</a> (fontanería, saneamiento y electricidad, en portugués)",
+    cel1:"Ábrelo en el ordenador con Revit",
+    cel2:"Studio 212 Esquadrias se instala en <b>Windows con Revit 2024 a 2027</b>, no en el móvil. Envíate el enlace y ábrelo en el ordenador:",
+    cel3:"Enviar a mi WhatsApp", cel4:"Enviar a mi correo", cel5:"Copiar enlace", cel6:"Cerrar", cel7:"Descargar el instalador de todos modos",
+    celBtn:" Enviar el enlace al ordenador", celOk:"Enlace copiado ✓",
+    celTxt:"Studio 212 Esquadrias - plugin para Revit (prueba gratis 24 h). Abrir en el ordenador con Revit 2024 a 2027: ",
+    celAss:"Plugin Studio 212 Esquadrias (abrir en el ordenador)"
+  };
+  var MX = {
+    avisoCel:"📱 <b>Estás en el celular.</b> El plugin se instala en una <b>computadora con Revit 2024 a 2027</b> (Windows). Toca un botón de descarga para enviarte el enlace.",
+    lead:"Plugin para Revit que lee la cancelería y las puertas de tu modelo y arma las vistas, las cotas, las tablas y las láminas, con las fuentes y los estilos de tu propio proyecto.",
+    subCel:"¿En el celular? Toca el botón y envía el enlace a tu WhatsApp o correo para abrirlo en la computadora.",
+    fig1:"ALZADO · V - 01",
+    vidP:"El plugin en Revit, de principio a fin: de las puertas y ventanas del modelo a la lámina terminada. (Video en portugués — el plugin funciona 100 % en español.)",
+    fazH:"Del modelo a la lámina, sin redibujar nada",
+    f2p:"Cuadro de cancelería por nivel y cuadro total, con marca, medidas, cantidad, funcionamiento y material. También en PNG para memoria y presupuesto.",
+    f3h:"Láminas armadas",
+    f3p:"Las vistas organizadas en láminas A1 a A4 con tu cuadro de datos. Todo se puede deshacer con Ctrl+Z, y las familias del proyecto no se modifican.",
+    p1p:"Cierra Revit y abre el instalador. Si el navegador dice que el archivo \"no se descarga habitualmente\", haz clic en ⋯ y luego en \"Conservar\". Si Windows muestra \"Windows protegió su PC\", haz clic en \"Más información\" y \"Ejecutar de todas formas\".",
+    nota:"Cada cuenta funciona en hasta 2 computadoras. Sin renovación automática: cuando el plan termina, tú decides si sigues. Si renuevas antes, los días nuevos se suman al final de tu plan.",
+    q3:"¿Funciona con las familias de mi despacho?",
+    finH:"Pruébalo en tu próximo proyecto",
+    cel1:"Ábrelo en la computadora con Revit",
+    cel2:"Studio 212 Esquadrias se instala en <b>Windows con Revit 2024 a 2027</b>, no en el celular. Envíate el enlace y ábrelo en la computadora:",
+    celBtn:" Enviar el enlace a la computadora",
+    celTxt:"Studio 212 Esquadrias - plugin para Revit (prueba gratis 24 h). Abrir en la computadora con Revit 2024 a 2027: ",
+    celAss:"Plugin Studio 212 Esquadrias (abrir en la computadora)"
+  };
+  var PTPT = {
+    titulo:"Studio 212 Esquadrias — plugin de pormenorização de caixilharia para Revit",
+    avisoCel:"📱 <b>Está no telemóvel.</b> O plugin instala-se num <b>computador com Revit 2024 a 2027</b> (Windows). Toque num botão de transferência para enviar o link para si.",
+    nav2:"Como começar",
+    h1:"A pormenorização de portas e janelas que fazia numa tarde, pronta em minutos.",
+    lead:"Plugin para Revit que lê a caixilharia do seu modelo e monta as vistas, as cotas, os mapas e as folhas, com os tipos de letra e os estilos do seu próprio projeto.",
+    dl1:"Transferir grátis para Windows", dl2:"Transferir o instalador",
+    sub1:"Revit 2024, 2025, 2026 e 2027 · 14 MB · teste completo durante 24 horas",
+    subCel:"No telemóvel? Toque no botão e envie o link para o seu WhatsApp ou e-mail para abrir no computador.",
+    svgTxt:"J - 01 · JANELA DE CORRER 2 FOLHAS · ALUMÍNIO",
+    vidH:"Veja a funcionar",
+    vidP:"O plugin no Revit, do início ao fim: da caixilharia do modelo até à folha pronta. (Vídeo em português do Brasil.)",
+    fazH:"Do modelo para a folha, sem redesenhar nada",
+    fazP:"O plugin trabalha com as portas e janelas que já estão no seu projeto. Nada é inventado: medidas, materiais e funcionamento vêm das famílias que usou.",
+    f1h:"Pormenores de cada vão",
+    f1p:"Planta, alçado e 3D anotado de cada porta e janela, com cotas de vão, peitoril e componentes, na escala que cabe na folha.",
+    f2h:"Mapas e tabelas",
+    f2p:"Mapa de vãos por piso e mapa total, com marca, medidas, quantidade, funcionamento e material. Também sai em PNG para memória descritiva e orçamento.",
+    f3h:"Folhas paginadas",
+    f3p:"As vistas organizadas em folhas A1 a A4 com a sua legenda. Tudo pode ser desfeito com Ctrl+Z, e as famílias do projeto não são alteradas.",
+    comP:"Demora uns cinco minutos, da transferência até ao primeiro pormenor.",
+    p1h:"Transfira e instale",
+    p1p:"Feche o Revit e abra o instalador. Se o navegador disser que o ficheiro \"normalmente não é transferido\", clique em ⋯ e depois em \"Manter\". Se o Windows mostrar \"O Windows protegeu o computador\", clique em \"Mais informações\" e \"Executar mesmo assim\".",
+    p2h:"Escolha o país e crie a sua conta",
+    p2p:"No Revit, abra o separador Studio 212 Esquadrias e clique em Portas. Escolha o país (define o idioma, as normas de referência e a moeda), indique nome, e-mail e palavra-passe e confirme com o código enviado por e-mail.",
+    p3h:"Use 24 horas grátis",
+    p3p:"Clique em \"Testar grátis durante 24 horas\" e pormenorize um projeto seu a sério. Sem cartão de crédito.",
+    teste:"<strong>Teste completo, sem pagar nada</strong>Todas as ferramentas desbloqueadas durante 24 horas, uma vez por conta.",
+    plP:"Gostou do teste? Escolha o plano dentro do próprio plugin e pague com cartão de crédito ou débito numa página segura da Stripe (também Apple Pay e Google Pay). A ativação é automática, em segundos.",
+    de2:"180 dias · fica a {m} por mês", de3:"365 dias · fica a {m} por mês",
+    nota:"Cada conta funciona em até 2 computadores. Sem renovação automática: quando o plano termina, decide se quer continuar. Se renovar antes, os dias novos somam-se ao fim do plano atual.",
+    req3:"<b>Internet</b> para entrar na conta. Depois funciona até 7 dias sem ligação.",
+    r1:"Cria vistas, tabelas e folhas, mas não altera as portas, as janelas nem as famílias do projeto. Tudo o que faz pode ser desfeito com Ctrl+Z, e o botão \"Apagar para refazer\" remove a pormenorização inteira.",
+    q2:"Porque aparece um aviso ao transferir ou instalar?",
+    r2:"O Windows e o navegador avisam sobre programas novos, que ainda têm poucas transferências e não têm assinatura digital. No navegador, clique em ⋯ e em \"Manter\". Ao abrir o instalador, clique em \"Mais informações\" e em \"Executar mesmo assim\". O instalador só coloca o plugin na pasta de suplementos do Revit e pode ser removido em Definições → Aplicações.",
+    q3:"Funciona com as famílias do meu atelier?",
+    r3:"Sim. O plugin lê os parâmetros das famílias que já estão no modelo e usa os tipos de letra e os estilos de texto do seu ficheiro, para a pormenorização ficar com a cara do seu projeto.",
+    r4:"As ferramentas deixam de abrir até renovar. A pormenorização já feita continua no ficheiro, porque são vistas e folhas normais do Revit.",
+    q5:"Os meus projetos são enviados para algum lado?",
+    r5:"Não. O plugin trabalha só dentro do seu Revit. Guardamos apenas nome, e-mail e dados do plano. O pagamento é feito na Stripe, e não temos acesso aos dados do cartão.",
+    r6:"Sim, nos 7 dias seguintes à primeira compra. Fale connosco por e-mail ou pelo Instagram.",
+    finH:"Experimente no seu próximo projeto",
+    foot:"Studio 212 Arquitetura · Garopaba, Brasil · também do Studio 212: <a href=\"https://studio212dev.github.io/studio212-complementares/\">Complementares</a> (águas, esgotos e eletricidade, normas brasileiras)",
+    cel2:"O Studio 212 Esquadrias instala-se no <b>Windows com Revit 2024 a 2027</b>, não no telemóvel. Envie o link para si e abra no computador:",
+    cel3:"Enviar para o meu WhatsApp", cel4:"Enviar para o meu e-mail", cel7:"Transferir o instalador mesmo assim",
+    celBtn:" Enviar o link para o computador",
+    celTxt:"Studio 212 Esquadrias - plugin para Revit (teste grátis 24 h). Abrir no computador com Revit 2024 a 2027: ",
+    celAss:"Plugin Studio 212 Esquadrias (abrir no computador)"
+  };
+  var PTBR = { de2:"180 dias · sai por {m} por mês", de3:"365 dias · sai por {m} por mês", selo:"{p}% de desconto",
+    celBtn:" Enviar o link pro computador", celOk:"Link copiado ✓",
+    celTxt:"Studio 212 Esquadrias - plugin para Revit (teste grátis 24 h). Abrir no computador com Revit 2024 a 2027: ",
+    celAss:"Plugin Studio 212 Esquadrias (abrir no computador)" };
+
+  // texto original (PT-BR) de cada elemento, para poder voltar
+  var orig = {};
+  [].forEach.call(document.querySelectorAll("[data-t]"), function(el){ var k = el.getAttribute("data-t"); if (!(k in orig)) orig[k] = el.innerHTML; });
+  orig.titulo = document.title;
+  var md = document.querySelector('meta[name="description"]'); orig.desc = md ? md.content : "";
+
+  function detectar(){
+    try { var q = new URLSearchParams(location.search).get("pais"); if (q && PAISES[q.toUpperCase()]) return q.toUpperCase(); } catch(e){}
+    try { var s = localStorage.getItem("s212pais"); if (s && PAISES[s]) return s; } catch(e){}
+    var ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase();
+      if (l === "pt-br" || l === "pt") return "BR";
+      if (l.indexOf("pt") === 0) return "PT";
+      if (l === "es-es" || l === "es") return "ES";
+      if (l.indexOf("es") === 0) return "MX";
+      if (l.indexOf("en") === 0) return "US";
+    }
+    return "US";
+  }
+  var D = {};
+  window.S212T = function(k){ return D[k] != null ? D[k] : (PTBR[k] != null ? PTBR[k] : orig[k]); };
+
+  function aplicar(pais){
+    var lg = PAISES[pais].lg;
+    D = lg === "en" ? EN : lg === "es-ES" ? ES : lg === "es-MX" ? Object.assign({}, ES, MX) : lg === "pt-PT" ? Object.assign({}, PTBR, PTPT) : PTBR;
+    document.documentElement.lang = lg === "en" ? "en" : lg;
+    [].forEach.call(document.querySelectorAll("[data-t]"), function(el){
+      var k = el.getAttribute("data-t");
+      if ((k === "dl1" || k === "dl2") && document.body.classList.contains("celular")) { el.textContent = S212T("celBtn").trim(); return; }
+      el.innerHTML = D[k] != null ? D[k] : orig[k];
+    });
+    document.title = D.titulo || orig.titulo; if (md) md.content = D.desc || orig.desc;
+    var p = PRECO[PAISES[pais].m], f = function(t, v){ return String(t).replace("{m}", v).replace("{p}", v); };
+    document.getElementById("pr1").textContent = p[0];
+    document.getElementById("pr2").textContent = p[1];
+    document.getElementById("pr3").textContent = p[2];
+    document.getElementById("de1").textContent = S212T("de1") || "30 dias de uso";
+    document.getElementById("de2").textContent = f(S212T("de2"), p[3]);
+    document.getElementById("de3").textContent = f(S212T("de3"), p[4]);
+    document.getElementById("selo").textContent = f(S212T("selo"), p[5]);
+    [].forEach.call(document.querySelectorAll(".bandeiras button"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-pais") === pais ? "true" : "false"); });
+    window.S212Pais = pais;
+  }
+  orig.de1 = document.getElementById("de1").textContent;
+
+  // celular: o plugin instala no computador
   var ua = navigator.userAgent || "";
-  var celular = /Android|iPhone|iPad|iPod|Mobile|Instagram|FBAN|FBAV/i.test(ua) ||
-                (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
-  if (!celular) return;
-  document.body.classList.add("celular");
-  var site = "https://studio212dev.github.io/studio212-esquadrias/";
-  var exe = "https://github.com/studio212dev/studio212-esquadrias/releases/latest/download/Instalador_Studio212_Esquadrias.exe";
-  var texto = "Studio 212 Esquadrias - plugin para Revit (teste grátis 24 h). Abrir no computador com Revit 2024 a 2027: " + site;
-  var f = document.getElementById("folhaCel");
-  document.getElementById("opZap").href = "https://wa.me/?text=" + encodeURIComponent(texto);
-  document.getElementById("opMail").href = "mailto:?subject=" + encodeURIComponent("Plugin Studio 212 Esquadrias (abrir no computador)") + "&body=" + encodeURIComponent(texto);
-  document.getElementById("linkVisivel").textContent = site;
-  document.getElementById("opMesmo").href = exe;
-  document.querySelectorAll("a.dl").forEach(function(a){
-    a.addEventListener("click", function(e){ e.preventDefault(); f.classList.add("aberta"); });
-    a.lastChild.textContent = " Enviar o link pro computador";
+  var celular = /Android|iPhone|iPad|iPod|Mobile|Instagram|FBAN|FBAV/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  if (celular) document.body.classList.add("celular");
+
+  aplicar(detectar());
+  [].forEach.call(document.querySelectorAll(".bandeiras button"), function(b){
+    b.addEventListener("click", function(){ var p = b.getAttribute("data-pais"); try { localStorage.setItem("s212pais", p); } catch(e){} aplicar(p); });
   });
-  document.getElementById("opFechar").onclick = function(){ f.classList.remove("aberta"); };
-  f.addEventListener("click", function(e){ if (e.target === f) f.classList.remove("aberta"); });
+
+  if (!celular) return;
+  var fo = document.getElementById("folhaCel");
+  document.querySelectorAll("a.dl").forEach(function(a){ a.addEventListener("click", function(e){ e.preventDefault(); montarFolha(); fo.classList.add("aberta"); }); });
+  function montarFolha(){
+    var texto = S212T("celTxt") + SITE;
+    document.getElementById("opZap").href = "https://wa.me/?text=" + encodeURIComponent(texto);
+    document.getElementById("opMail").href = "mailto:?subject=" + encodeURIComponent(S212T("celAss")) + "&body=" + encodeURIComponent(texto);
+  }
+  document.getElementById("linkVisivel").textContent = SITE;
+  document.getElementById("opMesmo").href = EXE;
+  document.getElementById("opFechar").onclick = function(){ fo.classList.remove("aberta"); };
+  fo.addEventListener("click", function(e){ if (e.target === fo) fo.classList.remove("aberta"); });
   var bc = document.getElementById("opCopiar");
   bc.onclick = function(){
-    function ok(){ bc.textContent = "Link copiado ✓"; setTimeout(function(){ bc.textContent = "Copiar link"; }, 2500); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(site).then(ok, velho);
-    } else { velho(); }
-    function velho(){
-      var t = document.createElement("textarea"); t.value = site; document.body.appendChild(t);
-      t.select(); try { document.execCommand("copy"); ok(); } catch(x) {} document.body.removeChild(t);
-    }
+    function ok(){ bc.textContent = S212T("celOk"); setTimeout(function(){ bc.textContent = S212T("cel5"); }, 2500); }
+    function velho(){ var t = document.createElement("textarea"); t.value = SITE; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch(x) {} document.body.removeChild(t); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SITE).then(ok, velho); else velho();
   };
 })();
 </script>
