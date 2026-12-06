@@ -11,19 +11,31 @@
   var pagina = (location.pathname.replace(/^\/[^/]+/, '') || '/').slice(0, 120);
   var q = new URLSearchParams(location.search);
   var origem = q.get('utm_source') || (document.referrer && document.referrer.indexOf(location.host) < 0 ? (function () { try { return new URL(document.referrer).hostname; } catch (e) { return ''; } })() : '');
+  // (06/12) pais/idioma em que a pagina abriu: ?pais= do link, a bandeira escolhida antes, ou o idioma que o site aplicou
+  function paisAtual() {
+    var p = (q.get('pais') || '').toUpperCase();
+    if (/^[A-Z]{2}$/.test(p)) return p;
+    try { var s = localStorage.getItem('s212pais'); if (s && /^[A-Z]{2}$/.test(s)) return s; } catch (e) {}
+    var lg = (document.documentElement.lang || '').toLowerCase();
+    if (lg === 'pt-pt') return 'PT'; if (lg === 'es-es') return 'ES'; if (lg === 'es-mx') return 'MX'; if (lg.indexOf('en') === 0) return 'US'; if (lg.indexOf('pt') === 0) return 'BR';
+    return '';
+  }
+  var pais = paisAtual();
   function manda(ev, extra) {
     var o = { site: site, visitante: vis, sessao: sess, evento: ev, pagina: pagina, aparelho: apar };
+    if (pais) o.pais = pais;
     for (var k in extra) o[k] = extra[k];
     try { fetch(ENDP, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(o) }).catch(function () {}); } catch (e) {}
   }
-  manda('visita', { origem: (origem || '').slice(0, 200) });
+  manda('visita', { origem: (origem || (q.get('pais') ? 'link ?pais=' + q.get('pais').toUpperCase() : '')).slice(0, 200) });
   var baixar = [].slice.call(document.querySelectorAll('a[href*="/releases/"]'));
   var lugares = ['topo', 'meio', 'fim'];
-  // cliques: botoes de baixar (topo/meio/fim), menu, links de fora; e o ponto do clique (mapa de calor)
+  // cliques: botoes de baixar (topo/meio/fim), bandeiras, menu, links de fora; e o ponto do clique (mapa de calor)
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a,button');
     var alvo;
     if (!a) alvo = '(fora de botão ou link)';
+    else if (a.getAttribute('data-pais')) { pais = a.getAttribute('data-pais').toUpperCase().slice(0, 5); alvo = 'bandeira ' + pais; }
     else {
       var i = baixar.indexOf(a);
       if (i >= 0) alvo = 'baixar (' + (lugares[i] || (i + 1)) + ')';
